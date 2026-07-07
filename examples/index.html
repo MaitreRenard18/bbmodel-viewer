@@ -30,7 +30,8 @@
     </header>
     <div id="viewer"></div>
 
-    <!-- Uses an import map so `three` resolves in the browser without a bundler.
+    <!-- Import map so bare `three` specifiers resolve from a CDN in the browser
+         with no bundler. It must be served over http:// (not opened as a file).
          In a real project you would `npm i bbmodel-viewer three` and import it. -->
     <script type="importmap">
       {
@@ -41,7 +42,8 @@
       }
     </script>
     <script type="module">
-      import { BBModelViewer } from "../src/index.ts";
+      // Uses the built library (plain JS). Run `npm run build` first.
+      import { BBModelViewer } from "../dist/index.js";
 
       const viewer = new BBModelViewer(document.getElementById("viewer"), {
         background: "#15171c",
