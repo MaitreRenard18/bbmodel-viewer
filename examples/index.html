@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>bbmodel-viewer — demo</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
+      body { display: flex; flex-direction: column; background: #15171c; color: #eaeaea; }
+      header { padding: 12px 16px; display: flex; gap: 12px; align-items: center; }
+      header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+      #viewer { flex: 1; min-height: 0; }
+      label.btn {
+        background: #2d78e0; color: #fff; padding: 6px 12px; border-radius: 6px;
+        cursor: pointer; font-size: 13px;
+      }
+      input[type="file"] { display: none; }
+      #hint { font-size: 12px; opacity: 0.6; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>bbmodel-viewer</h1>
+      <label class="btn">
+        Open .bbmodel
+        <input id="file" type="file" accept=".bbmodel,.json,application/json" />
+      </label>
+      <span id="hint">drag &amp; drop a .bbmodel onto the canvas, or open one</span>
+    </header>
+    <div id="viewer"></div>
+
+    <!-- Uses an import map so `three` resolves in the browser without a bundler.
+         In a real project you would `npm i bbmodel-viewer three` and import it. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module">
+      import { BBModelViewer } from "../src/index.ts";
+
+      const viewer = new BBModelViewer(document.getElementById("viewer"), {
+        background: "#15171c",
+        autoRotate: true,
+        onError: (e) => alert(String(e)),
+      });
+
+      document.getElementById("file").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (file) viewer.loadFile(file);
+      });
+
+      const el = document.getElementById("viewer");
+      el.addEventListener("dragover", (e) => e.preventDefault());
+      el.addEventListener("drop", (e) => {
+        e.preventDefault();
+        const file = e.dataTransfer?.files?.[0];
+        if (file) viewer.loadFile(file);
+      });
+    </script>
+  </body>
+</html>
