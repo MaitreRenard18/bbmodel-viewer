@@ -77,6 +77,7 @@ All options are optional.
 | `directionalIntensity`  | `number`                    | `0.55`         | Key light                                               |
 | `doubleSided`           | `boolean`                   | `true`         | Render both sides of every polygon                      |
 | `alphaTest`             | `number`                    | `0.02`         | Alpha cutoff for transparent texels                     |
+| `showUntexturedFaces`   | `boolean`                   | `false`        | Draw faces with no texture as flat color instead of hiding them |
 | `antialias`             | `boolean`                   | `true`         | MSAA                                                    |
 | `pixelRatio`            | `number`                    | `min(dpr, 2)`  | Device pixel ratio cap                                  |
 | `onLoad`                | `(model, object) => void`   | —              | Fires after a model is added to the scene               |
@@ -129,6 +130,9 @@ myScene.add(object3d);
 
 - **Animations** are not played yet (static pose only). The bone hierarchy is
   built, so this is a planned addition.
+- **Untextured faces** are hidden (treated as transparent), matching how they
+  look in-game. Set `showUntexturedFaces: true` to draw them as flat color
+  instead. Models with *no* textures at all are always drawn colored.
 - **`box_uv`**: files store computed per-face UVs, which are used directly; a
   best-effort standard unwrap is used only if a face's `uv` is missing.
 - Cross-origin textures/URLs need appropriate CORS headers when loaded from a

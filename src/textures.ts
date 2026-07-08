@@ -18,6 +18,12 @@ export interface MaterialSettings {
   alphaTest: number;
   /** Render both sides of every face (safe default for meshes / thin geometry). */
   side: THREE.Side;
+  /**
+   * When a face has no texture: draw it as a flat color (`true`) or skip it so
+   * it stays transparent (`false`). Models with no textures at all always draw
+   * colored faces regardless, so their geometry stays visible.
+   */
+  showUntexturedFaces: boolean;
 }
 
 interface TextureMeta {
@@ -44,6 +50,16 @@ export class MaterialLibrary {
       width: model.resolution?.width || 16,
       height: model.resolution?.height || 16,
     };
+  }
+
+  /**
+   * Whether faces without a resolvable texture should be drawn as flat color.
+   * Untextured faces on a textured model are treated as transparent (hidden)
+   * unless `showUntexturedFaces` is enabled.
+   */
+  renderUntextured(): boolean {
+    const hasTextures = (this.model.textures?.length ?? 0) > 0;
+    return !hasTextures || this.settings.showUntexturedFaces;
   }
 
   /**

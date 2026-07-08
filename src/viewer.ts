@@ -25,6 +25,12 @@ export interface BBModelViewerOptions {
   doubleSided?: boolean;
   /** Alpha cutoff for transparent texels. Default `0.02`. */
   alphaTest?: number;
+  /**
+   * Draw faces that have no texture as a flat color instead of leaving them
+   * transparent. Default `false`. (Models with no textures at all are always
+   * drawn colored so their geometry stays visible.)
+   */
+  showUntexturedFaces?: boolean;
   /** MSAA antialiasing. Default `true`. */
   antialias?: boolean;
   /** Device pixel ratio cap. Default `min(devicePixelRatio, 2)`. */
@@ -46,6 +52,7 @@ const DEFAULTS = {
   directionalIntensity: 0.55,
   doubleSided: true,
   alphaTest: 0.02,
+  showUntexturedFaces: false,
   antialias: true,
 };
 
@@ -150,6 +157,7 @@ export class BBModelViewer {
       const materials = new MaterialLibrary(data, {
         alphaTest: this.options.alphaTest,
         side: this.options.doubleSided ? THREE.DoubleSide : THREE.FrontSide,
+        showUntexturedFaces: this.options.showUntexturedFaces,
       });
       await materials.load();
 

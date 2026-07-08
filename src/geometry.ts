@@ -210,6 +210,9 @@ function buildCubeElement(element: BBElement, library: MaterialLibrary): THREE.M
     if (element.faces && !face) continue;
 
     const texMeta = library.resolve(face?.texture);
+    // A face with no texture is transparent (hidden) unless the model has no
+    // textures at all, or the caller opted into drawing untextured faces.
+    if (!texMeta && !library.renderUntextured()) continue;
     const material = texMeta ? texMeta.material : library.colorMaterial(element.color ?? 0);
     const uvWidth = texMeta ? texMeta.uvWidth : library.fallbackUvSpace.width;
     const uvHeight = texMeta ? texMeta.uvHeight : library.fallbackUvSpace.height;
@@ -241,6 +244,7 @@ function buildMeshElement(element: BBElement, library: MaterialLibrary): THREE.M
     if (keys.length < 3) continue;
 
     const texMeta = library.resolve(face.texture);
+    if (!texMeta && !library.renderUntextured()) continue;
     const material = texMeta ? texMeta.material : library.colorMaterial(element.color ?? 0);
     const uvWidth = texMeta ? texMeta.uvWidth : library.fallbackUvSpace.width;
     const uvHeight = texMeta ? texMeta.uvHeight : library.fallbackUvSpace.height;
